@@ -1,0 +1,26 @@
+# Clash / Mihomo 分流规则
+
+这两个文件各自包含完整的 `rules:` 段。按私人订阅链接中的路径选择文件，两个版本独立维护。
+
+| 链接路径 | 规则 | 分流方式 |
+| --- | --- | --- |
+| `/original/…` | [rules.yaml](rules.yaml) | ChatGPT 和 Telegram 优先 UQIDC，故障时切换到 YUNYOO |
+| `/yunyoo/…` | [rules-yunyoo.yaml](rules-yunyoo.yaml) | ChatGPT 和 Telegram 指定 YUNYOO，Codex 进程仍优先 UQIDC |
+
+## 修改规则
+
+1. 编辑所用版本的 YAML，按匹配优先级排列。Mihomo 自上而下匹配，具体规则应放在通用规则之前。保留末尾的单条 `MATCH`。
+2. 保留首行 `rules:`，每条规则写成一行 `- 类型,条件,策略`，注释单独占行。策略可选 `DIRECT`、`REJECT`、`UQIDC`、`YUNYOO`、`🌍 海外优先 UQIDC`、`🔎 Google与Claude优先 YUNYOO` 等配置中已有的组。
+3. 提交到 `main` 后，在客户端更新对应的**远程配置订阅**。GitHub Raw 可能缓存几分钟。更新节点列表不会刷新主配置。
+
+例如，将某域名和它的子域名指定到 YUNYOO，可以在更宽泛的规则之前加入下面这行。
+
+```yaml
+- DOMAIN-SUFFIX,example.com,YUNYOO
+```
+
+## 配置来源
+
+使用对接本目录的 Cloudflare Worker 时，Worker 验证私人链接后从 GitHub Raw 读取对应规则，拼接私有的基础配置。仅修改这里的分流规则无需重新部署 Worker。GitHub 文件不含节点、订阅地址和策略组定义，不能单独作为完整订阅导入。
+
+此仓库公开。请勿提交上游订阅、完整私人链接、部署助手、密钥或含这些内容的日志。小火箭继续使用根目录的 `shadowrocket_ios_full.conf`。

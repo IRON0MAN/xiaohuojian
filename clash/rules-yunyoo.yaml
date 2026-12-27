@@ -1,0 +1,484 @@
+rules:
+
+# 本机与局域网
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+- IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+- IP-CIDR6,::1/128,DIRECT,no-resolve
+- IP-CIDR6,fc00::/7,DIRECT,no-resolve
+- IP-CIDR6,fe80::/10,DIRECT,no-resolve
+- DOMAIN-SUFFIX,localhost,DIRECT
+- DOMAIN-SUFFIX,lan,DIRECT
+- DOMAIN-SUFFIX,local,DIRECT
+- DOMAIN-SUFFIX,home.arpa,DIRECT
+- IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+- IP-CIDR,255.255.255.255/32,DIRECT,no-resolve
+- IP-CIDR6,ff00::/8,DIRECT,no-resolve
+- AND,((PROCESS-NAME,svchost.exe),(NETWORK,udp),(DST-PORT,123)),DIRECT
+
+# YouTube
+- DOMAIN-SUFFIX,youtube.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,youtube.com)),REJECT
+- DOMAIN-SUFFIX,youtube-nocookie.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,youtube-nocookie.com)),REJECT
+- DOMAIN-SUFFIX,youtubekids.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,youtubekids.com)),REJECT
+- DOMAIN-SUFFIX,youtu.be,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,youtu.be)),REJECT
+- DOMAIN-SUFFIX,yt.be,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,yt.be)),REJECT
+- DOMAIN-SUFFIX,ytimg.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,ytimg.com)),REJECT
+- DOMAIN-SUFFIX,googlevideo.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,googlevideo.com)),REJECT
+- DOMAIN,youtubei.googleapis.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,youtubei.googleapis.com)),REJECT
+- DOMAIN,youtube.googleapis.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,youtube.googleapis.com)),REJECT
+- DOMAIN,youtubeembeddedplayer.googleapis.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,youtubeembeddedplayer.googleapis.com)),REJECT
+- DOMAIN,yt3.ggpht.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,yt3.ggpht.com)),REJECT
+- GEOSITE,youtube,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(GEOSITE,youtube)),REJECT
+
+# Google
+- DOMAIN-SUFFIX,google.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,google.com)),REJECT
+- DOMAIN-SUFFIX,google.cn,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,google.cn)),REJECT
+- DOMAIN-SUFFIX,g.cn,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,g.cn)),REJECT
+- DOMAIN-SUFFIX,google,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,google)),REJECT
+- DOMAIN-SUFFIX,goog,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,goog)),REJECT
+- DOMAIN-SUFFIX,g.co,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,g.co)),REJECT
+- DOMAIN-SUFFIX,googleapis.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,googleapis.com)),REJECT
+- DOMAIN-SUFFIX,gstatic.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,gstatic.com)),REJECT
+- DOMAIN-SUFFIX,googleusercontent.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,googleusercontent.com)),REJECT
+- DOMAIN-SUFFIX,ggpht.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,ggpht.com)),REJECT
+- DOMAIN-SUFFIX,gvt1.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,gvt1.com)),REJECT
+- DOMAIN-SUFFIX,gvt2.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,gvt2.com)),REJECT
+- DOMAIN-SUFFIX,gvt3.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,gvt3.com)),REJECT
+- DOMAIN-SUFFIX,withgoogle.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,withgoogle.com)),REJECT
+- DOMAIN-SUFFIX,googleadservices.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,googleadservices.com)),REJECT
+- DOMAIN-SUFFIX,googlesyndication.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,googlesyndication.com)),REJECT
+- DOMAIN-SUFFIX,googletagmanager.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,googletagmanager.com)),REJECT
+- DOMAIN-SUFFIX,google-analytics.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,google-analytics.com)),REJECT
+- DOMAIN-SUFFIX,recaptcha.net,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,recaptcha.net)),REJECT
+- DOMAIN-SUFFIX,doubleclick.net,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,doubleclick.net)),REJECT
+- DOMAIN-SUFFIX,2mdn.net,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,2mdn.net)),REJECT
+- GEOSITE,google,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(GEOSITE,google)),REJECT
+- DOMAIN-SUFFIX,ant.dev,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,ant.dev)),REJECT
+
+# Claude 与 Anthropic
+- DOMAIN-SUFFIX,anthropic.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,anthropic.com)),REJECT
+- DOMAIN-SUFFIX,anthropic.team,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,anthropic.team)),REJECT
+- DOMAIN-SUFFIX,antspace.dev,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,antspace.dev)),REJECT
+- DOMAIN-SUFFIX,chatbotclaude.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,chatbotclaude.com)),REJECT
+- DOMAIN-SUFFIX,clau.de,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,clau.de)),REJECT
+- DOMAIN-SUFFIX,claude.ai,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claude.ai)),REJECT
+- DOMAIN-SUFFIX,claude.app,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claude.app)),REJECT
+- DOMAIN-SUFFIX,claude.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claude.com)),REJECT
+- DOMAIN-SUFFIX,claude.dev,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claude.dev)),REJECT
+- DOMAIN-SUFFIX,claude.new,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claude.new)),REJECT
+- DOMAIN-SUFFIX,claude.site,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claude.site)),REJECT
+- DOMAIN-SUFFIX,claudeacademy.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claudeacademy.com)),REJECT
+- DOMAIN-SUFFIX,claudemcpclient.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claudemcpclient.com)),REJECT
+- DOMAIN-SUFFIX,claudemcpcontent.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claudemcpcontent.com)),REJECT
+- DOMAIN-SUFFIX,claudepages.dev,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claudepages.dev)),REJECT
+- DOMAIN-SUFFIX,claudestudio.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claudestudio.com)),REJECT
+- DOMAIN-SUFFIX,claudeusercontent.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,claudeusercontent.com)),REJECT
+- DOMAIN,servd-anthropic-website.b-cdn.net,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,servd-anthropic-website.b-cdn.net)),REJECT
+- DOMAIN,http-intake.logs.us5.datadoghq.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,http-intake.logs.us5.datadoghq.com)),REJECT
+- DOMAIN,o1158394.ingest.us.sentry.io,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,o1158394.ingest.us.sentry.io)),REJECT
+- GEOSITE,anthropic,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(GEOSITE,anthropic)),REJECT
+- PROCESS-NAME-REGEX,(?i)^(claude|anthropic).*,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(PROCESS-NAME-REGEX,(?i)^(claude|anthropic).*)),REJECT
+- PROCESS-PATH-REGEX,(?i)[\\/](Claude|AnthropicClaude|Anthropic(PBC)?\.Claude[^\\/]*|claude-code)[\\/],🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(PROCESS-PATH-REGEX,(?i)[\\/](Claude|AnthropicClaude|Anthropic(PBC)?\.Claude[^\\/]*|claude-code)[\\/])),REJECT
+- PROCESS-NAME-REGEX,(?i)^(gemini|google.?gemini|antigravity|googledrive|googlemeet|googleearth|drivefs).*,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(PROCESS-NAME-REGEX,(?i)^(gemini|google.?gemini|antigravity|googledrive|googlemeet|googleearth|drivefs).*)),REJECT
+- PROCESS-PATH-REGEX,(?i)[\\/](Gemini|Google ?Gemini|Antigravity)[\\/],🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(PROCESS-PATH-REGEX,(?i)[\\/](Gemini|Google ?Gemini|Antigravity)[\\/])),REJECT
+
+# ChatGPT 与其他应用进程
+- PROCESS-NAME-REGEX,(?i)^(chatgpt|telegram)(\.exe| desktop| helper.*)?$,YUNYOO
+- PROCESS-PATH-REGEX,(?i)[\\/](OpenAI\.ChatGPT[^\\/]*|ChatGPT|Telegram Desktop|Telegram\.app)[\\/],YUNYOO
+- PROCESS-NAME-REGEX,(?i)^(codex|cursor|windsurf|perplexity|grok).*,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(PROCESS-NAME-REGEX,(?i)^(chatgpt|codex|cursor|windsurf|perplexity|grok).*)),REJECT
+- PROCESS-PATH-REGEX,(?i)[\\/](OpenAI\.Codex[^\\/]*|Cursor|Windsurf)[\\/],🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(PROCESS-PATH-REGEX,(?i)[\\/](OpenAI\.Codex[^\\/]*|Cursor|Windsurf)[\\/])),REJECT
+
+# ChatGPT 与其他海外 AI 服务
+- DOMAIN-SUFFIX,chatgpt.com,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,chatgpt.com)),REJECT
+- DOMAIN-SUFFIX,chat.com,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,chat.com)),REJECT
+- DOMAIN-SUFFIX,openai.com,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openai.com)),REJECT
+- DOMAIN-SUFFIX,openai.org,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openai.org)),REJECT
+- DOMAIN-SUFFIX,oaistatic.com,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,oaistatic.com)),REJECT
+- DOMAIN-SUFFIX,oaiusercontent.com,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,oaiusercontent.com)),REJECT
+- DOMAIN-SUFFIX,oaistatsig.com,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,oaistatsig.com)),REJECT
+- DOMAIN-SUFFIX,openaimerge.com,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openaimerge.com)),REJECT
+- DOMAIN-SUFFIX,sora.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,sora.com)),REJECT
+- DOMAIN-SUFFIX,workos.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,workos.com)),REJECT
+- DOMAIN-SUFFIX,workoscdn.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,workoscdn.com)),REJECT
+- DOMAIN-SUFFIX,perplexity.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,perplexity.ai)),REJECT
+- DOMAIN-SUFFIX,perplexity.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,perplexity.com)),REJECT
+- DOMAIN-SUFFIX,pplx.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,pplx.ai)),REJECT
+- DOMAIN-SUFFIX,x.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,x.ai)),REJECT
+- DOMAIN-SUFFIX,grok.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,grok.com)),REJECT
+- DOMAIN,grok.x.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,grok.x.com)),REJECT
+- DOMAIN-SUFFIX,poe.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,poe.com)),REJECT
+- DOMAIN-SUFFIX,poecdn.net,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,poecdn.net)),REJECT
+- DOMAIN-SUFFIX,cursor.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,cursor.com)),REJECT
+- DOMAIN-SUFFIX,cursor.sh,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,cursor.sh)),REJECT
+- DOMAIN-SUFFIX,cursorapi.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,cursorapi.com)),REJECT
+- DOMAIN-SUFFIX,cursor-cdn.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,cursor-cdn.com)),REJECT
+- DOMAIN-SUFFIX,cursorvm.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,cursorvm.com)),REJECT
+- DOMAIN-SUFFIX,windsurf.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,windsurf.com)),REJECT
+- DOMAIN-SUFFIX,windsurf.build,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,windsurf.build)),REJECT
+- DOMAIN-SUFFIX,codeium.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,codeium.com)),REJECT
+- DOMAIN-SUFFIX,codeiumdata.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,codeiumdata.com)),REJECT
+- DOMAIN-SUFFIX,githubcopilot.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,githubcopilot.com)),REJECT
+- DOMAIN,copilot.microsoft.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,copilot.microsoft.com)),REJECT
+- DOMAIN-SUFFIX,copilot.cloud.microsoft,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,copilot.cloud.microsoft)),REJECT
+- DOMAIN,m365.cloud.microsoft,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,m365.cloud.microsoft)),REJECT
+- DOMAIN-SUFFIX,copilot.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,copilot.com)),REJECT
+- DOMAIN-SUFFIX,bing.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,bing.com)),REJECT
+- DOMAIN-SUFFIX,bing.net,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,bing.net)),REJECT
+- DOMAIN-SUFFIX,mistral.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,mistral.ai)),REJECT
+- DOMAIN-SUFFIX,cohere.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,cohere.com)),REJECT
+- DOMAIN-SUFFIX,cohere.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,cohere.ai)),REJECT
+- DOMAIN-SUFFIX,groq.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,groq.com)),REJECT
+- DOMAIN-SUFFIX,openrouter.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openrouter.ai)),REJECT
+- DOMAIN-SUFFIX,together.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,together.ai)),REJECT
+- DOMAIN-SUFFIX,together.xyz,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,together.xyz)),REJECT
+- DOMAIN-SUFFIX,huggingface.co,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,huggingface.co)),REJECT
+- DOMAIN-SUFFIX,hf.co,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,hf.co)),REJECT
+- DOMAIN-SUFFIX,hf.space,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,hf.space)),REJECT
+- DOMAIN-SUFFIX,meta.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,meta.ai)),REJECT
+- DOMAIN-SUFFIX,metaaiusercontent.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,metaaiusercontent.com)),REJECT
+- DOMAIN-SUFFIX,midjourney.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,midjourney.com)),REJECT
+- DOMAIN-SUFFIX,runwayml.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,runwayml.com)),REJECT
+- DOMAIN-SUFFIX,elevenlabs.io,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,elevenlabs.io)),REJECT
+- DOMAIN-SUFFIX,elevenlabs.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,elevenlabs.com)),REJECT
+- DOMAIN-SUFFIX,suno.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,suno.com)),REJECT
+- DOMAIN-SUFFIX,suno.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,suno.ai)),REJECT
+- DOMAIN-SUFFIX,character.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,character.ai)),REJECT
+- DOMAIN-SUFFIX,cerebras.ai,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,cerebras.ai)),REJECT
+- DOMAIN-SUFFIX,livekit.cloud,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,livekit.cloud)),REJECT
+- DOMAIN,openaiassets.blob.core.windows.net,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,openaiassets.blob.core.windows.net)),REJECT
+- DOMAIN,openaicomproductionae4b.blob.core.windows.net,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,openaicomproductionae4b.blob.core.windows.net)),REJECT
+- DOMAIN,production-openaicom-storage.azureedge.net,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,production-openaicom-storage.azureedge.net)),REJECT
+- DOMAIN,openaiapi-site.azureedge.net,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,openaiapi-site.azureedge.net)),REJECT
+- DOMAIN,copilotprodattachments.blob.core.windows.net,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,copilotprodattachments.blob.core.windows.net)),REJECT
+- DOMAIN,ppl-ai-file-upload.s3.amazonaws.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,ppl-ai-file-upload.s3.amazonaws.com)),REJECT
+- DOMAIN,pplx-res.cloudinary.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,pplx-res.cloudinary.com)),REJECT
+
+# 国内 AI 服务
+- DOMAIN-SUFFIX,deepseek.com,DIRECT
+- DOMAIN-SUFFIX,kimi.com,DIRECT
+- DOMAIN-SUFFIX,kimi.ai,DIRECT
+- DOMAIN-SUFFIX,moonshot.cn,DIRECT
+- DOMAIN-SUFFIX,moonshot.ai,DIRECT
+- DOMAIN-SUFFIX,doubao.com,DIRECT
+- DOMAIN-SUFFIX,tongyi.com,DIRECT
+- DOMAIN-SUFFIX,qianwen.com,DIRECT
+- DOMAIN-SUFFIX,qwen.ai,DIRECT
+- DOMAIN-SUFFIX,bigmodel.cn,DIRECT
+- DOMAIN-SUFFIX,chatglm.cn,DIRECT
+- DOMAIN-SUFFIX,z.ai,DIRECT
+- DOMAIN-SUFFIX,minimaxi.com,DIRECT
+- DOMAIN-SUFFIX,minimax.io,DIRECT
+- DOMAIN-SUFFIX,chatgpt.live,YUNYOO
+- DOMAIN-SUFFIX,chatgptusercontent.com,YUNYOO
+- DOMAIN-SUFFIX,telegram.me,YUNYOO
+- DOMAIN-SUFFIX,telegram.dog,YUNYOO
+- DOMAIN-SUFFIX,telegramusercontent.com,YUNYOO
+- DOMAIN-SUFFIX,telesco.pe,YUNYOO
+- DOMAIN-SUFFIX,tdesktop.com,YUNYOO
+- DOMAIN-SUFFIX,telegram-cdn.org,YUNYOO
+- DOMAIN-SUFFIX,cdn-telegram.org,YUNYOO
+
+# Telegram 官方 IP 段
+- IP-CIDR,91.108.56.0/22,YUNYOO,no-resolve
+- IP-CIDR,91.108.4.0/22,YUNYOO,no-resolve
+- IP-CIDR,91.108.8.0/22,YUNYOO,no-resolve
+- IP-CIDR,91.108.16.0/22,YUNYOO,no-resolve
+- IP-CIDR,91.108.12.0/22,YUNYOO,no-resolve
+- IP-CIDR,149.154.160.0/20,YUNYOO,no-resolve
+- IP-CIDR,91.105.192.0/23,YUNYOO,no-resolve
+- IP-CIDR,91.108.20.0/22,YUNYOO,no-resolve
+- IP-CIDR,185.76.151.0/24,YUNYOO,no-resolve
+- IP-CIDR6,2001:b28:f23d::/48,YUNYOO,no-resolve
+- IP-CIDR6,2001:b28:f23f::/48,YUNYOO,no-resolve
+- IP-CIDR6,2001:67c:4e8::/48,YUNYOO,no-resolve
+- IP-CIDR6,2001:b28:f23c::/48,YUNYOO,no-resolve
+- IP-CIDR6,2a0a:f280::/32,YUNYOO,no-resolve
+- GEOSITE,category-ai-!cn,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(GEOSITE,category-ai-!cn)),REJECT
+
+# Telegram 与 GitHub
+- PROCESS-NAME,Telegram.exe,YUNYOO
+- AND,((NETWORK,udp),(PROCESS-NAME,Telegram.exe)),REJECT
+- PROCESS-NAME,GitHubDesktop.exe,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(PROCESS-NAME,GitHubDesktop.exe)),REJECT
+- PROCESS-NAME,gh.exe,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(PROCESS-NAME,gh.exe)),REJECT
+- DOMAIN-SUFFIX,github.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,github.com)),REJECT
+- DOMAIN-SUFFIX,githubusercontent.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,githubusercontent.com)),REJECT
+- DOMAIN-SUFFIX,githubassets.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,githubassets.com)),REJECT
+- DOMAIN-SUFFIX,github.io,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,github.io)),REJECT
+- DOMAIN-SUFFIX,githubnext.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,githubnext.com)),REJECT
+- DOMAIN-SUFFIX,telegram.org,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,telegram.org)),REJECT
+- DOMAIN-SUFFIX,t.me,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,t.me)),REJECT
+- DOMAIN-SUFFIX,telegra.ph,YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,telegra.ph)),REJECT
+
+# 网络检测
+- DOMAIN-SUFFIX,browserleaks.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,browserleaks.com)),REJECT
+- DOMAIN-SUFFIX,ipleak.net,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,ipleak.net)),REJECT
+- DOMAIN-SUFFIX,ipify.org,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,ipify.org)),REJECT
+- DOMAIN-SUFFIX,ipinfo.io,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,ipinfo.io)),REJECT
+- DOMAIN-SUFFIX,ifconfig.me,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,ifconfig.me)),REJECT
+- DOMAIN-SUFFIX,icanhazip.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,icanhazip.com)),REJECT
+- DOMAIN-SUFFIX,ip.sb,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,ip.sb)),REJECT
+- DOMAIN,speed.cloudflare.com,🌍 海外优先 UQIDC
+- AND,((NETWORK,udp),(DOMAIN,speed.cloudflare.com)),REJECT
+- PROCESS-NAME-REGEX,(?i)^(wechat|weixin).*,DIRECT
+- PROCESS-PATH-REGEX,(?i)[\\/]Tencent[\\/](WeChat|Weixin|xwechat)[\\/],DIRECT
+
+# 微信
+- DOMAIN-SUFFIX,qpic.cn,DIRECT
+- DOMAIN-SUFFIX,qlogo.cn,DIRECT
+- DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+- DOMAIN-SUFFIX,wechat.com,DIRECT
+- DOMAIN-SUFFIX,weixin.com,DIRECT
+- DOMAIN-SUFFIX,wx.qq.com,DIRECT
+- DOMAIN-SUFFIX,wx.gtimg.com,DIRECT
+- DOMAIN-SUFFIX,wxs.qq.com,DIRECT
+- DOMAIN-SUFFIX,servicewechat.com,DIRECT
+- DOMAIN-SUFFIX,wxapp.tc.qq.com,DIRECT
+- DOMAIN-SUFFIX,vweixinthumb.tc.qq.com,DIRECT
+
+# 学术网站
+- DOMAIN-SUFFIX,webofscience.com,DIRECT
+- DOMAIN-SUFFIX,webofknowledge.com,DIRECT
+- DOMAIN-SUFFIX,clarivate.com,DIRECT
+- DOMAIN-SUFFIX,elsevier.com,DIRECT
+- DOMAIN-SUFFIX,elsevier.cn,DIRECT
+- DOMAIN-SUFFIX,sciencedirect.com,DIRECT
+- DOMAIN-SUFFIX,sciencedirectassets.com,DIRECT
+- DOMAIN-SUFFIX,scopus.com,DIRECT
+- DOMAIN-SUFFIX,engineeringvillage.com,DIRECT
+- DOMAIN-SUFFIX,reaxys.com,DIRECT
+- DOMAIN-SUFFIX,knovel.com,DIRECT
+- DOMAIN-SUFFIX,cell.com,DIRECT
+- DOMAIN-SUFFIX,thelancet.com,DIRECT
+- DOMAIN-SUFFIX,nature.com,DIRECT
+- DOMAIN-SUFFIX,springer.com,DIRECT
+- DOMAIN-SUFFIX,springernature.com,DIRECT
+- DOMAIN-SUFFIX,springeropen.com,DIRECT
+- DOMAIN-SUFFIX,biomedcentral.com,DIRECT
+- DOMAIN-SUFFIX,wiley.com,DIRECT
+- DOMAIN-SUFFIX,wiley-vch.de,DIRECT
+- DOMAIN-SUFFIX,acs.org,DIRECT
+- DOMAIN-SUFFIX,cas.org,DIRECT
+- DOMAIN-SUFFIX,rsc.org,DIRECT
+- DOMAIN-SUFFIX,science.org,DIRECT
+- DOMAIN-SUFFIX,aaas.org,DIRECT
+- DOMAIN-SUFFIX,ieee.org,DIRECT
+- DOMAIN-SUFFIX,acm.org,DIRECT
+- DOMAIN-SUFFIX,aip.org,DIRECT
+- DOMAIN-SUFFIX,scitation.org,DIRECT
+- DOMAIN-SUFFIX,aps.org,DIRECT
+- DOMAIN-SUFFIX,iop.org,DIRECT
+- DOMAIN-SUFFIX,iopscience.iop.org,DIRECT
+- DOMAIN-SUFFIX,optica.org,DIRECT
+- DOMAIN-SUFFIX,asminternational.org,DIRECT
+- DOMAIN-SUFFIX,tms.org,DIRECT
+- DOMAIN-SUFFIX,asme.org,DIRECT
+- DOMAIN-SUFFIX,spiedigitallibrary.org,DIRECT
+- DOMAIN-SUFFIX,spie.org,DIRECT
+- DOMAIN-SUFFIX,tandfonline.com,DIRECT
+- DOMAIN-SUFFIX,taylorfrancis.com,DIRECT
+- DOMAIN-SUFFIX,sagepub.com,DIRECT
+- DOMAIN-SUFFIX,oup.com,DIRECT
+- DOMAIN-SUFFIX,cambridge.org,DIRECT
+- DOMAIN-SUFFIX,mdpi.com,DIRECT
+- DOMAIN-SUFFIX,frontiersin.org,DIRECT
+- DOMAIN-SUFFIX,degruyter.com,DIRECT
+- DOMAIN-SUFFIX,emerald.com,DIRECT
+- DOMAIN-SUFFIX,worldscientific.com,DIRECT
+- DOMAIN-SUFFIX,pnas.org,DIRECT
+- DOMAIN-SUFFIX,plos.org,DIRECT
+- DOMAIN-SUFFIX,proquest.com,DIRECT
+- DOMAIN-SUFFIX,ebsco.com,DIRECT
+- DOMAIN-SUFFIX,ebscohost.com,DIRECT
+- DOMAIN-SUFFIX,jstor.org,DIRECT
+- DOMAIN-SUFFIX,ncbi.nlm.nih.gov,DIRECT
+- DOMAIN-SUFFIX,arxiv.org,DIRECT
+- DOMAIN-SUFFIX,doi.org,DIRECT
+- DOMAIN-SUFFIX,crossref.org,DIRECT
+- DOMAIN-SUFFIX,orcid.org,DIRECT
+
+# 国内网站
+- DOMAIN-SUFFIX,baidu.com,DIRECT
+- DOMAIN-SUFFIX,bdstatic.com,DIRECT
+- DOMAIN-SUFFIX,bdimg.com,DIRECT
+- DOMAIN-SUFFIX,bilibili.com,DIRECT
+- DOMAIN-SUFFIX,bilivideo.com,DIRECT
+- DOMAIN-SUFFIX,hdslb.com,DIRECT
+- DOMAIN-SUFFIX,douyin.com,DIRECT
+- DOMAIN-SUFFIX,douyincdn.com,DIRECT
+- DOMAIN-SUFFIX,douyinpic.com,DIRECT
+- DOMAIN-SUFFIX,byteimg.com,DIRECT
+- DOMAIN-SUFFIX,bytecdn.cn,DIRECT
+- DOMAIN-SUFFIX,bytedance.com,DIRECT
+- DOMAIN-SUFFIX,pstatp.com,DIRECT
+- DOMAIN-SUFFIX,snssdk.com,DIRECT
+- DOMAIN-SUFFIX,qq.com,DIRECT
+- DOMAIN-SUFFIX,gtimg.com,DIRECT
+- DOMAIN-SUFFIX,tencent.com,DIRECT
+- DOMAIN-SUFFIX,taobao.com,DIRECT
+- DOMAIN-SUFFIX,tmall.com,DIRECT
+- DOMAIN-SUFFIX,alipay.com,DIRECT
+- DOMAIN-SUFFIX,alicdn.com,DIRECT
+- DOMAIN-SUFFIX,jd.com,DIRECT
+- DOMAIN-SUFFIX,360buyimg.com,DIRECT
+- DOMAIN-SUFFIX,zhihu.com,DIRECT
+- DOMAIN-SUFFIX,zhimg.com,DIRECT
+- DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+- DOMAIN-SUFFIX,xhscdn.com,DIRECT
+- DOMAIN-SUFFIX,weibo.com,DIRECT
+- DOMAIN-SUFFIX,sinaimg.cn,DIRECT
+- DOMAIN-SUFFIX,163.com,DIRECT
+- DOMAIN-SUFFIX,126.net,DIRECT
+- GEOSITE,cn,DIRECT
+
+# 国内与其余流量
+- DOMAIN-SUFFIX,cn,DIRECT
+- GEOIP,CN,DIRECT
+- NETWORK,udp,🌍 海外优先 UQIDC
+- NETWORK,udp,REJECT
+- MATCH,🌍 海外优先 UQIDC

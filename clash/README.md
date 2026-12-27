@@ -7,10 +7,18 @@
 | `/original/…` | [rules.yaml](rules.yaml) | ChatGPT 和 Telegram 优先 UQIDC，故障时切换到 YUNYOO |
 | `/yunyoo/…` | [rules-yunyoo.yaml](rules-yunyoo.yaml) | ChatGPT 和 Telegram 指定 YUNYOO，Codex 进程仍优先 UQIDC |
 
+## 改名或移动文件
+
+支持自动查找的在线入口版 Worker 会按首行注释识别版本。原样版保留 `# clash-profile: original`，YUNYOO 版保留 `# clash-profile: yunyoo`。只改文件名或移动目录时，不用改私人订阅链接。旧版离线助手生成的 Worker 只认固定路径，需先升级一次。
+
+- 文件保留在本仓库的 `main` 分支，使用 `.yaml`、`.yml`、`.txt` 或 `.list`，内容仍是 YAML。新建文件替换旧文件时也要保留标记，每个版本只保留一份。
+- Worker 优先检查当前路径的标记。文件不存在或标记不匹配时，通过 GitHub 目录树查找新位置。此仓库适合小规模使用，候选文件上限 36 个，每个不超过 512 KiB。若 GitHub API 限流或缓存尚未刷新，请稍后重试。
+- 改名后请同步修改上表的文档链接。文档链接不参与 Worker 的查找。
+
 ## 修改规则
 
 1. 编辑所用版本的 YAML，按匹配优先级排列。Mihomo 自上而下匹配，具体规则应放在通用规则之前。保留末尾的单条 `MATCH`。
-2. 保留首行 `rules:`，每条规则写成一行 `- 类型,条件,策略`，注释单独占行。策略可选 `DIRECT`、`REJECT`、`UQIDC`、`YUNYOO`、`🌍 海外优先 UQIDC`、`🔎 Google与Claude优先 YUNYOO` 等配置中已有的组。
+2. 保留第一行的版本注释和后面的 `rules:`，每条规则写成一行 `- 类型,条件,策略`，注释单独占行。策略可选 `DIRECT`、`REJECT`、`UQIDC`、`YUNYOO`、`🌍 海外优先 UQIDC`、`🔎 Google与Claude优先 YUNYOO` 等配置中已有的组。
 3. 提交到 `main` 后，在客户端更新对应的**远程配置订阅**。GitHub Raw 可能缓存几分钟。更新节点列表不会刷新主配置。
 
 例如，将某域名和它的子域名指定到 YUNYOO，可以在更宽泛的规则之前加入下面这行。

@@ -20,6 +20,75 @@ rules:
 - IP-CIDR6,ff00::/8,DIRECT,no-resolve
 - AND,((PROCESS-NAME,svchost.exe),(NETWORK,udp),(DST-PORT,123)),DIRECT
 
+# OpenAI、ChatGPT、Telegram：YUNYOO 优先，UQIDC 后备
+# 服务域名先于通用进程规则匹配，避免 Codex 等进程覆盖 OpenAI 的出口。
+- DOMAIN-SUFFIX,chatgpt.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,chatgpt.com)),REJECT
+- DOMAIN-SUFFIX,chat.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,chat.com)),REJECT
+- DOMAIN-SUFFIX,openai.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openai.com)),REJECT
+- DOMAIN-SUFFIX,openai.org,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openai.org)),REJECT
+- DOMAIN-SUFFIX,oaistatic.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,oaistatic.com)),REJECT
+- DOMAIN-SUFFIX,oaiusercontent.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,oaiusercontent.com)),REJECT
+- DOMAIN-SUFFIX,oaistatsig.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,oaistatsig.com)),REJECT
+- DOMAIN-SUFFIX,openaimerge.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openaimerge.com)),REJECT
+- DOMAIN-SUFFIX,sora.com,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,sora.com)),REJECT
+- DOMAIN-SUFFIX,chatgpt.live,🔎 Google与Claude优先 YUNYOO
+- DOMAIN-SUFFIX,chatgptusercontent.com,🔎 Google与Claude优先 YUNYOO
+- DOMAIN,openaiassets.blob.core.windows.net,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,openaiassets.blob.core.windows.net)),REJECT
+- DOMAIN,openaicomproductionae4b.blob.core.windows.net,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,openaicomproductionae4b.blob.core.windows.net)),REJECT
+- DOMAIN,production-openaicom-storage.azureedge.net,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,production-openaicom-storage.azureedge.net)),REJECT
+- DOMAIN,openaiapi-site.azureedge.net,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN,openaiapi-site.azureedge.net)),REJECT
+- GEOSITE,openai,🔎 Google与Claude优先 YUNYOO
+
+# Telegram 域名
+- DOMAIN-SUFFIX,telegram.org,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,telegram.org)),REJECT
+- DOMAIN-SUFFIX,t.me,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,t.me)),REJECT
+- DOMAIN-SUFFIX,telegra.ph,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(DOMAIN-SUFFIX,telegra.ph)),REJECT
+- DOMAIN-SUFFIX,telegram.me,🔎 Google与Claude优先 YUNYOO
+- DOMAIN-SUFFIX,telegram.dog,🔎 Google与Claude优先 YUNYOO
+- DOMAIN-SUFFIX,telegramusercontent.com,🔎 Google与Claude优先 YUNYOO
+- DOMAIN-SUFFIX,telesco.pe,🔎 Google与Claude优先 YUNYOO
+- DOMAIN-SUFFIX,tdesktop.com,🔎 Google与Claude优先 YUNYOO
+- DOMAIN-SUFFIX,telegram-cdn.org,🔎 Google与Claude优先 YUNYOO
+- DOMAIN-SUFFIX,cdn-telegram.org,🔎 Google与Claude优先 YUNYOO
+- GEOSITE,telegram,🔎 Google与Claude优先 YUNYOO
+# Telegram 官方 IP 段
+- IP-CIDR,91.108.56.0/22,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR,91.108.4.0/22,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR,91.108.8.0/22,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR,91.108.16.0/22,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR,91.108.12.0/22,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR,149.154.160.0/20,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR,91.105.192.0/23,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR,91.108.20.0/22,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR,185.76.151.0/24,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR6,2001:b28:f23d::/48,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR6,2001:b28:f23f::/48,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR6,2001:67c:4e8::/48,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR6,2001:b28:f23c::/48,🔎 Google与Claude优先 YUNYOO,no-resolve
+- IP-CIDR6,2a0a:f280::/32,🔎 Google与Claude优先 YUNYOO,no-resolve
+
+# ChatGPT 与 Telegram 客户端
+- PROCESS-NAME-REGEX,(?i)^(chatgpt|telegram)(\.exe| desktop| helper.*)?$,🔎 Google与Claude优先 YUNYOO
+- PROCESS-PATH-REGEX,(?i)[\\/](OpenAI\.ChatGPT[^\\/]*|ChatGPT|Telegram Desktop|Telegram\.app)[\\/],🔎 Google与Claude优先 YUNYOO
+- PROCESS-NAME,Telegram.exe,🔎 Google与Claude优先 YUNYOO
+- AND,((NETWORK,udp),(PROCESS-NAME,Telegram.exe)),REJECT
+
 # YouTube
 - DOMAIN-SUFFIX,youtube.com,🌍 海外优先 UQIDC
 - AND,((NETWORK,udp),(DOMAIN-SUFFIX,youtube.com)),REJECT
@@ -146,33 +215,13 @@ rules:
 - PROCESS-PATH-REGEX,(?i)[\\/](Gemini|Google ?Gemini|Antigravity)[\\/],🔎 Google与Claude优先 YUNYOO
 - AND,((NETWORK,udp),(PROCESS-PATH-REGEX,(?i)[\\/](Gemini|Google ?Gemini|Antigravity)[\\/])),REJECT
 
-# ChatGPT 与其他应用进程
-- PROCESS-NAME-REGEX,(?i)^(chatgpt|telegram)(\.exe| desktop| helper.*)?$,YUNYOO
-- PROCESS-PATH-REGEX,(?i)[\\/](OpenAI\.ChatGPT[^\\/]*|ChatGPT|Telegram Desktop|Telegram\.app)[\\/],YUNYOO
+# 其他应用进程
 - PROCESS-NAME-REGEX,(?i)^(codex|cursor|windsurf|perplexity|grok).*,🌍 海外优先 UQIDC
 - AND,((NETWORK,udp),(PROCESS-NAME-REGEX,(?i)^(chatgpt|codex|cursor|windsurf|perplexity|grok).*)),REJECT
 - PROCESS-PATH-REGEX,(?i)[\\/](OpenAI\.Codex[^\\/]*|Cursor|Windsurf)[\\/],🌍 海外优先 UQIDC
 - AND,((NETWORK,udp),(PROCESS-PATH-REGEX,(?i)[\\/](OpenAI\.Codex[^\\/]*|Cursor|Windsurf)[\\/])),REJECT
 
-# ChatGPT 与其他海外 AI 服务
-- DOMAIN-SUFFIX,chatgpt.com,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,chatgpt.com)),REJECT
-- DOMAIN-SUFFIX,chat.com,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,chat.com)),REJECT
-- DOMAIN-SUFFIX,openai.com,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openai.com)),REJECT
-- DOMAIN-SUFFIX,openai.org,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openai.org)),REJECT
-- DOMAIN-SUFFIX,oaistatic.com,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,oaistatic.com)),REJECT
-- DOMAIN-SUFFIX,oaiusercontent.com,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,oaiusercontent.com)),REJECT
-- DOMAIN-SUFFIX,oaistatsig.com,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,oaistatsig.com)),REJECT
-- DOMAIN-SUFFIX,openaimerge.com,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,openaimerge.com)),REJECT
-- DOMAIN-SUFFIX,sora.com,🌍 海外优先 UQIDC
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,sora.com)),REJECT
+# 其他海外 AI 服务
 - DOMAIN-SUFFIX,workos.com,🌍 海外优先 UQIDC
 - AND,((NETWORK,udp),(DOMAIN-SUFFIX,workos.com)),REJECT
 - DOMAIN-SUFFIX,workoscdn.com,🌍 海外优先 UQIDC
@@ -267,14 +316,6 @@ rules:
 - AND,((NETWORK,udp),(DOMAIN-SUFFIX,cerebras.ai)),REJECT
 - DOMAIN-SUFFIX,livekit.cloud,🌍 海外优先 UQIDC
 - AND,((NETWORK,udp),(DOMAIN-SUFFIX,livekit.cloud)),REJECT
-- DOMAIN,openaiassets.blob.core.windows.net,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN,openaiassets.blob.core.windows.net)),REJECT
-- DOMAIN,openaicomproductionae4b.blob.core.windows.net,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN,openaicomproductionae4b.blob.core.windows.net)),REJECT
-- DOMAIN,production-openaicom-storage.azureedge.net,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN,production-openaicom-storage.azureedge.net)),REJECT
-- DOMAIN,openaiapi-site.azureedge.net,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN,openaiapi-site.azureedge.net)),REJECT
 - DOMAIN,copilotprodattachments.blob.core.windows.net,🌍 海外优先 UQIDC
 - AND,((NETWORK,udp),(DOMAIN,copilotprodattachments.blob.core.windows.net)),REJECT
 - DOMAIN,ppl-ai-file-upload.s3.amazonaws.com,🌍 海外优先 UQIDC
@@ -297,37 +338,12 @@ rules:
 - DOMAIN-SUFFIX,z.ai,DIRECT
 - DOMAIN-SUFFIX,minimaxi.com,DIRECT
 - DOMAIN-SUFFIX,minimax.io,DIRECT
-- DOMAIN-SUFFIX,chatgpt.live,YUNYOO
-- DOMAIN-SUFFIX,chatgptusercontent.com,YUNYOO
-- DOMAIN-SUFFIX,telegram.me,YUNYOO
-- DOMAIN-SUFFIX,telegram.dog,YUNYOO
-- DOMAIN-SUFFIX,telegramusercontent.com,YUNYOO
-- DOMAIN-SUFFIX,telesco.pe,YUNYOO
-- DOMAIN-SUFFIX,tdesktop.com,YUNYOO
-- DOMAIN-SUFFIX,telegram-cdn.org,YUNYOO
-- DOMAIN-SUFFIX,cdn-telegram.org,YUNYOO
 
-# Telegram 官方 IP 段
-- IP-CIDR,91.108.56.0/22,YUNYOO,no-resolve
-- IP-CIDR,91.108.4.0/22,YUNYOO,no-resolve
-- IP-CIDR,91.108.8.0/22,YUNYOO,no-resolve
-- IP-CIDR,91.108.16.0/22,YUNYOO,no-resolve
-- IP-CIDR,91.108.12.0/22,YUNYOO,no-resolve
-- IP-CIDR,149.154.160.0/20,YUNYOO,no-resolve
-- IP-CIDR,91.105.192.0/23,YUNYOO,no-resolve
-- IP-CIDR,91.108.20.0/22,YUNYOO,no-resolve
-- IP-CIDR,185.76.151.0/24,YUNYOO,no-resolve
-- IP-CIDR6,2001:b28:f23d::/48,YUNYOO,no-resolve
-- IP-CIDR6,2001:b28:f23f::/48,YUNYOO,no-resolve
-- IP-CIDR6,2001:67c:4e8::/48,YUNYOO,no-resolve
-- IP-CIDR6,2001:b28:f23c::/48,YUNYOO,no-resolve
-- IP-CIDR6,2a0a:f280::/32,YUNYOO,no-resolve
+# 海外 AI 通用规则
 - GEOSITE,category-ai-!cn,🌍 海外优先 UQIDC
 - AND,((NETWORK,udp),(GEOSITE,category-ai-!cn)),REJECT
 
-# Telegram 与 GitHub
-- PROCESS-NAME,Telegram.exe,YUNYOO
-- AND,((NETWORK,udp),(PROCESS-NAME,Telegram.exe)),REJECT
+# GitHub
 - PROCESS-NAME,GitHubDesktop.exe,🌍 海外优先 UQIDC
 - AND,((NETWORK,udp),(PROCESS-NAME,GitHubDesktop.exe)),REJECT
 - PROCESS-NAME,gh.exe,🌍 海外优先 UQIDC
@@ -342,12 +358,6 @@ rules:
 - AND,((NETWORK,udp),(DOMAIN-SUFFIX,github.io)),REJECT
 - DOMAIN-SUFFIX,githubnext.com,🌍 海外优先 UQIDC
 - AND,((NETWORK,udp),(DOMAIN-SUFFIX,githubnext.com)),REJECT
-- DOMAIN-SUFFIX,telegram.org,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,telegram.org)),REJECT
-- DOMAIN-SUFFIX,t.me,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,t.me)),REJECT
-- DOMAIN-SUFFIX,telegra.ph,YUNYOO
-- AND,((NETWORK,udp),(DOMAIN-SUFFIX,telegra.ph)),REJECT
 
 # 网络检测
 - DOMAIN-SUFFIX,browserleaks.com,🌍 海外优先 UQIDC

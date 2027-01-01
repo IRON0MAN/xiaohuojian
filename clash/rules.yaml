@@ -1,5 +1,6 @@
 # clash-profile: original
 rules:
+- DOMAIN,sub.omniai.cc,DIRECT
 
 # 本机与局域网
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
